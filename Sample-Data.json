@@ -1,0 +1,215 @@
+{
+    "Buy Bond - 794590": {
+        "PortfolioNumber": "PORTNUM",
+        "BookingCode": "Börsenabrechnung - Kauf",
+        "StandardizedCode": "Buy",
+        "BookingText": "CHF 50'000.00 2.2588 % Swiss Life Holding AG 2023-26.07.28 Reg S",
+        "TradeDate": "2024-05-22",
+        "BookDate": "2024-05-22",
+        "ValueDate": "2024-05-24",
+        "ExDate": null,
+        "Reference": "AUF240522-45777658",
+        "Movements": [
+            {
+                "Instrument": {
+                    "Type": "Security",
+                    "Name": "2.2588 % Swiss Life Holding AG 2023-26.07.28 Reg S",
+                    "QuoteType": Percentage,
+                    "References": [
+                        {
+                            "Key": "Valor",
+                            "Value": "124230127"
+                        },
+                        {
+                            "Key": "ISIN",
+                            "Value": "CH1242301278"
+                        }
+                    ]
+                },
+                "NetQuantity": 50000.000000000,
+                "Price": 103.05,
+                "PriceCurrency": CHF,
+                "Amounts": []
+            },
+            {
+                "Instrument": {
+                    "Type": "Account",
+                    "Name": "Money Account CHF",
+                    "QuoteType": "Piece",
+                    "References": [
+                        {
+                            "Key": "Number",
+                            "Value": "ACCNUM"
+                        }
+                    ]
+                },
+                "NetQuantity": -52501.950000000,
+                "Price": 1.000000000,
+                "PriceCurrency": "CHF",
+                "Amounts": [
+                    {
+                        "AmountCode": "Total Kurswert",
+                        "StandardizedCode": "Gross",
+                        "Quantity": -51525.000000000,
+                        "Currency": "CHF"
+                    },
+                    {
+                        "AmountCode": "2.2588 % Marchzins für 298 Tage",
+                        "StandardizedCode": "Accrued Interest",
+                        "Quantity": -934.900000000,
+                        "Currency": "CHF"
+                    },
+                    {
+                        "AmountCode": "Eidg. Umsatz Stempel",
+                        "StandardizedCode": "Stamp Duty",
+                        "Quantity": -39.350000000,
+                        "Currency": "CHF"
+                    },
+                    {
+                        "AmountCode": "Börsengebühren",
+                        "StandardizedCode": "Exchange Fee",
+                        "Quantity": -2.700000000,
+                        "Currency": "CHF"
+                    }
+                ]
+            }
+        ],
+        "SubjectInstrument": null
+    },
+    "Buy ETF - 794601": {
+        "PortfolioNumber": "PORTNUM",
+        "BookingCode": "Börsenabrechnung - Kauf",
+        "StandardizedCode": "Buy",
+        "BookingText": "882 Anteile -A- iShares ETF (CH) - iShares Swiss Domestic Government Bond 7-15 ETF (CH)",
+        "TradeDate": "2024-05-28",
+        "BookDate": "2024-05-28",
+        "ValueDate": "2024-05-30",
+        "ExDate": null,
+        "Reference": "AUF240528-45801853",
+        "Movements": [
+            {
+                "Instrument": {
+                    "Type": "Security",
+                    "Name": "iShares Swiss Domestic Government Bond 7-15 ETF (CH)",
+                    "QuoteType": "Piece",
+                    "References": [
+                        {
+                            "Key": "Valor",
+                            "Value": "1699986"
+                        },
+                        {
+                            "Key": "ISIN",
+                            "Value": "CH0016999861"
+                        }
+                    ]
+                },
+                "NetQuantity": 882.000000000,
+                "Price": 102.965,
+                "PriceCurrency": "CHF",
+                "Amounts": []
+            },
+            {
+                "Instrument": {
+                    "Type": "Account",
+                    "Name": "Money Account CHF",
+                    "QuoteType": "Piece",
+                    "References": [
+                        {
+                            "Key": "Number",
+                            "Value": "ACCNUM"
+                        }
+                    ]
+                },
+                "NetQuantity": -90883.750000000,
+                "Price": 1.000000000,
+                "PriceCurrency": "CHF",
+                "Amounts": [
+                    {
+                        "AmountCode": "Total Kurswert",
+                        "StandardizedCode": "Gross",
+                        "Quantity": -90815.150000000,
+                        "Currency": "CHF"
+                    },
+                    {
+                        "AmountCode": "Eidg. Umsatz Stempel",
+                        "StandardizedCode": "Stamp Duty",
+                        "Quantity": -68.100000000,
+                        "Currency": "CHF"
+                    },
+                    {
+                        "AmountCode": "Börsengebühren",
+                        "StandardizedCode": "Exchange Fee",
+                        "Quantity": -0.500000000,
+                        "Currency": "CHF"
+                    },
+                    {
+                        "AmountCode": "Courtage",
+                        "StandardizedCode": "Broker Fee",
+                        "Quantity": 0.000000000,
+                        "Currency": "CHF"
+                    }
+                ]
+            }
+        ],
+        "SubjectInstrument": null
+    },
+    "Buy Gold - 794556": {
+        "PortfolioNumber": "PORTNUM",
+        "BookingCode": "Börsenabrechnung - Kauf",
+        "StandardizedCode": "Buy",
+        "BookingText": "8 Goldbarren 100 Gramm 999.9 fein",
+        "TradeDate": "2024-04-09",
+        "BookDate": "2024-04-09",
+        "ValueDate": "2024-04-11",
+        "ExDate": null,
+        "Reference": "AUF240409-45643036",
+        "Movements": [
+            {
+                "Instrument": {
+                    "Type": "Security",
+                    "Name": "Goldbarren 100 Gramm 999.9 fein",
+                    "QuoteType": "Piece",
+                    "References": [
+                        {
+                            "Key": "Valor",
+                            "Value": "381124"
+                        },
+                        {
+                            "Key": "ISIN",
+                            "Value": "CH0002811245"
+                        }
+                    ]
+                },
+                "NetQuantity": 8.000000000,
+                "Price": 6885,
+                "PriceCurrency": "CHF",
+                "Amounts": []
+            },
+            {
+                "Instrument": {
+                    "Type": "Account",
+                    "Name": "Money Account CHF",
+                    "QuoteType": "Piece",
+                    "References": [
+                        {
+                            "Key": "Number",
+                            "Value": "ACCNUM"
+                        }
+                    ]
+                },
+                "NetQuantity": -55080.000000000,
+                "Price": 1.000000000,
+                "PriceCurrency": "CHF",
+                "Amounts": [
+                    {
+                        "AmountCode": "Total Kurswert",
+                        "StandardizedCode": "Gross",
+                        "Quantity": -55080.000000000,
+                        "Currency": "CHF"
+                    }
+                ]
+            }
+        ],
+        "SubjectInstrument": null
+    }
+}

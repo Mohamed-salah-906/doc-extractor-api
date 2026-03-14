@@ -1,0 +1,201 @@
+using System;
+using System.Collections.Generic;
+
+namespace OnePM.Data.BankInterfaces.AI
+{
+        /// <summary>
+        /// Represents a single financial transaction extracted from a source document or message.
+        /// A transaction is composed of one or more Movements (flows).
+        /// Optionally, the transaction can reference a SubjectInstrument that the event is about
+        /// (e.g., dividend/coupon on a security) even if that instrument itself does not have a movement.
+        /// </summary>
+        public class JTransaction
+        {
+            /// <summary>
+            /// Identifier of the portfolio or account to which the transaction belongs.
+            /// This identifies the owner of the transaction within the portfolio system.
+            /// </summary>
+            public string PortfolioNumber { get; set; }
+
+            /// <summary>
+            /// Original transaction type or booking code as provided by the source.
+            /// This value is preserved exactly as extracted from the document or message.
+            /// </summary>
+            public string BookingCode { get; set; }
+
+            /// <summary>
+            /// Normalized classification of the transaction.
+            /// Used to map different source booking codes to a common bank transaction type.
+            /// </summary>
+            public string StandardizedCode { get; set; }
+
+            /// <summary>
+            /// Raw descriptive text associated with the transaction.
+            /// Typically contains contextual information such as instrument details,
+            /// nominal values, coupon rates, maturity information, or identifiers.
+            /// </summary>
+            public string BookingText { get; set; }
+
+            /// <summary>
+            /// Date on which the transaction was executed or agreed in the market.
+            /// For income or corporate action events this may correspond to the ex-date
+            /// depending on the source.
+            /// </summary>
+            public DateOnly TradeDate { get; set; }
+
+            /// <summary>
+            /// Date on which the transaction is recorded in the portfolio accounting system.
+            /// </summary>
+            public DateOnly BookDate { get; set; }
+
+            /// <summary>
+            /// Settlement or value date when the financial impact becomes effective.
+            /// This is typically when cash and/or assets are exchanged or credited/debited.
+            /// </summary>
+            public DateOnly ValueDate { get; set; }
+
+            /// <summary>
+            /// Ex-date relevant for income events and corporate actions (e.g., dividends).
+            /// The ex-date is the first date the instrument trades without entitlement to the event.
+            /// Optional; only present when provided by the source.
+            /// </summary>
+            public DateOnly? ExDate { get; set; }
+
+            /// <summary>
+            /// Bank reference identifying the transaction in the originating system.
+            /// This may correspond to an order number, confirmation identifier, or processing reference.
+            /// </summary>
+            public string Reference { get; set; }
+
+            /// <summary>
+            /// Collection of movements representing the financial flows of the transaction.
+            /// Each movement represents a transfer of value such as a security position change
+            /// or a cash account movement.
+            /// </summary>
+            public List<Movement> Movements { get; set; } = new();
+
+            /// <summary>
+            /// Instrument this transaction is primarily about, when that instrument is not already represented directly in Movements.
+            /// Examples include dividend-paying securities, coupon-bearing bonds, or derivative underlyings.
+            /// Optional and may be null.
+            /// </summary>
+            public Instrument SubjectInstrument { get; set; }
+        }
+
+        /// <summary>
+        /// Represents an instrument or account referenced by the transaction.
+        /// Used both by Movements (movement instrument) and by SubjectInstrument (context instrument).
+        /// </summary>
+        public class Instrument
+        {
+            /// <summary>
+            /// Classification of the instrument or account.
+            /// Examples: "Security", "Account", "FXContract", "Money Market".
+            /// </summary>
+            public string Type { get; set; }
+
+            /// <summary>
+            /// Name or description of the instrument or account as extracted from the source.
+            /// </summary>
+            public string Name { get; set; }
+
+            /// <summary>
+            /// Indicates how the price relates to the quantity.
+            /// Examples:
+            /// "Percentage" — price expressed as percent of nominal (e.g., bonds).
+            /// "Piece" — price expressed per unit (e.g., equities/ cash accounts/ etc.).
+            /// </summary>
+            public string QuoteType { get; set; }
+
+            /// <summary>
+            /// Collection of identifiers associated with the instrument or account.
+            /// These identifiers uniquely reference the instrument across different systems.
+            /// Examples include ISIN, Valor, IBAN, or internal account numbers.
+            /// </summary>
+            public List<InstrumentReference> References { get; set; } = new();
+        }
+
+        /// <summary>
+        /// Represents a single financial movement within a transaction.
+        /// A transaction typically consists of multiple movements that together represent the full event.
+        /// </summary>
+        public class Movement
+        {
+            /// <summary>
+            /// The instrument or account that is affected by the movement.
+            /// For example: a security (position change) or a cash account (cash debit/credit).
+            /// </summary>
+            public Instrument Instrument { get; set; }
+
+            /// <summary>
+            /// Net quantity of the movement from the portfolio perspective.
+            /// Positive values indicate incoming value while negative values indicate outgoing value.
+            /// </summary>
+            public decimal NetQuantity { get; set; }
+
+            /// <summary>
+            /// Price associated with the movement if explicitly provided in the source.
+            /// If no price is stated in the document, this value should be null.
+            /// </summary>
+            public decimal? Price { get; set; }
+
+            /// <summary>
+            /// Currency in which the price is expressed.
+            /// Null if the price is not provided.
+            /// </summary>
+            public string? PriceCurrency { get; set; }
+
+            /// <summary>
+            /// Detailed monetary components associated with the movement.
+            /// These represent elements such as gross amounts, fees, taxes, or accrued interest.
+            /// Only if movement is of cash account <see cref="Instrument.Type"/>. Else empty.
+            /// </summary>
+            public List<MovementAmount> Amounts { get; set; } = new();
+        }
+
+        /// <summary>
+        /// Represents an identifier used to reference an instrument or account.
+        /// </summary>
+        public class InstrumentReference
+        {
+            /// <summary>
+            /// Type of identifier used to reference the instrument or account.
+            /// This describes the identifier system or standard.
+            /// Examples: "ISIN", "Valor", "IBAN", "Number".
+            /// </summary>
+            public string Key { get; set; }
+
+            /// <summary>
+            /// Identifier value corresponding to the specified identifier type.
+            /// </summary>
+            public string Value { get; set; }
+        }
+
+        /// <summary>
+        /// Represents a monetary component associated with a movement.
+        /// </summary>
+        public class MovementAmount
+        {
+            /// <summary>
+            /// Original label or description of the monetary component as extracted from the source.
+            /// </summary>
+            public string AmountCode { get; set; }
+
+            /// <summary>
+            /// Bank specific's standardized classification of the monetary component.
+            /// </summary>
+            public string StandardizedCode { get; set; }
+
+            /// <summary>
+            /// Monetary value associated with the component.
+            /// The sign indicates whether the amount represents an inflow or outflow
+            /// relative to the portfolio.
+            /// </summary>
+            public decimal Quantity { get; set; }
+
+            /// <summary>
+            /// Currency in which the monetary amount is expressed.
+            /// </summary>
+            public string Currency { get; set; }
+        }
+}
