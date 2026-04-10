@@ -11,7 +11,8 @@ import time
 import httpx
 
 BASE = "http://localhost:8001"
-RULE_DIR = "rule based"
+AUTH_HEADERS = {"Authorization": "Bearer dydon-ocr-secret-2024"}
+RULE_DIR = "DemoDocuments"
 
 # Statement PDFs (UC2) — identified by name pattern
 STATEMENT_KEYWORDS = ["kontauszug", "kontoauszug", "vermögensaufstellung", "statement"]
@@ -27,9 +28,11 @@ async def test_one(client: httpx.AsyncClient, path: str, sem: asyncio.Semaphore)
         bank = os.path.basename(os.path.dirname(path))
 
         if is_statement(path):
-            endpoint = "/extract/statement"
+            doc_type = "Stat"
+            endpoint = "/extract (Stat)"
         else:
-            endpoint = "/extract/transactions"
+            doc_type = "Process"
+            endpoint = "/extract (Process)"
 
         try:
             with open(path, "rb") as f:
@@ -37,8 +40,10 @@ async def test_one(client: httpx.AsyncClient, path: str, sem: asyncio.Semaphore)
 
             start = time.time()
             resp = await client.post(
-                f"{BASE}{endpoint}",
+                f"{BASE}/extract",
+                headers=AUTH_HEADERS,
                 files={"file": (fname, pdf_bytes, "application/pdf")},
+                data={"document_type": doc_type, "debug": "false"},
             )
             elapsed = time.time() - start
 
@@ -117,7 +122,7 @@ async def main():
             result = await test_one(client, pdf, sem)
             results.append(result)
             bank, fname, ep, status, detail, elapsed = result
-            ep_short = "UC2" if "statement" in ep else "UC1"
+            ep_short = "UC2" if "Stat" in ep else "UC1"
             status_icon = {"OK": "OK", "WARN": "WARN", "FAIL": "FAIL"}[status]
             print(f"{bank:<22} {fname:<45} {ep_short:<8} {status_icon:<6} {elapsed:>5.1f}s  {detail}")
 

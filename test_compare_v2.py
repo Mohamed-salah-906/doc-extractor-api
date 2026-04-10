@@ -15,63 +15,66 @@ import time
 import httpx
 
 BASE = "http://localhost:8001"
+AUTH_HEADERS = {"Authorization": "Bearer dydon-ocr-secret-2024"}
 
 # ── UC1 mappings: (pdf_path, example_json, example_key) ──
 UC1_TESTS = [
     # Alpha Rheintal 2024
-    ("rule based/Alpha Rheintal 2024/Buy Bond.pdf", "rule based/Use case 1/Examples/alpha-rheintal-2024.json", "Buy Bond"),
-    ("rule based/Alpha Rheintal 2024/Buy ETF.pdf", "rule based/Use case 1/Examples/alpha-rheintal-2024.json", "Buy ETF"),
-    ("rule based/Alpha Rheintal 2024/Buy Gold.pdf", "rule based/Use case 1/Examples/alpha-rheintal-2024.json", "Buy Gold"),
-    ("rule based/Alpha Rheintal 2024/Dividend.pdf", "rule based/Use case 1/Examples/alpha-rheintal-2024.json", "Dividend"),
-    ("rule based/Alpha Rheintal 2024/Dividend2.pdf", "rule based/Use case 1/Examples/alpha-rheintal-2024.json", "Dividend2"),
-    ("rule based/Alpha Rheintal 2024/Interest.pdf", "rule based/Use case 1/Examples/alpha-rheintal-2024.json", "Interest"),
-    ("rule based/Alpha Rheintal 2024/Interest Bond.pdf", "rule based/Use case 1/Examples/alpha-rheintal-2024.json", "Interest Bond"),
-    ("rule based/Alpha Rheintal 2024/Sell ETF.pdf", "rule based/Use case 1/Examples/alpha-rheintal-2024.json", "Sell ETF"),
-    ("rule based/Alpha Rheintal 2024/Sell ETF2.pdf", "rule based/Use case 1/Examples/alpha-rheintal-2024.json", "Sell ETF2"),
-    ("rule based/Alpha Rheintal 2024/Sell Shares.pdf", "rule based/Use case 1/Examples/alpha-rheintal-2024.json", "Sell Shares"),
+    ("DemoDocuments/Alpha Rheintal 2024/Buy Bond.pdf", "DemoDocuments/Supporting Documents/Use case 1/Examples/alpha-rheintal-2024.json", "Buy Bond"),
+    ("DemoDocuments/Alpha Rheintal 2024/Buy ETF.pdf", "DemoDocuments/Supporting Documents/Use case 1/Examples/alpha-rheintal-2024.json", "Buy ETF"),
+    ("DemoDocuments/Alpha Rheintal 2024/Buy Gold.pdf", "DemoDocuments/Supporting Documents/Use case 1/Examples/alpha-rheintal-2024.json", "Buy Gold"),
+    ("DemoDocuments/Alpha Rheintal 2024/Dividend.pdf", "DemoDocuments/Supporting Documents/Use case 1/Examples/alpha-rheintal-2024.json", "Dividend"),
+    ("DemoDocuments/Alpha Rheintal 2024/Dividend2.pdf", "DemoDocuments/Supporting Documents/Use case 1/Examples/alpha-rheintal-2024.json", "Dividend2"),
+    ("DemoDocuments/Alpha Rheintal 2024/Interest.pdf", "DemoDocuments/Supporting Documents/Use case 1/Examples/alpha-rheintal-2024.json", "Interest"),
+    ("DemoDocuments/Alpha Rheintal 2024/Interest Bond.pdf", "DemoDocuments/Supporting Documents/Use case 1/Examples/alpha-rheintal-2024.json", "Interest Bond"),
+    ("DemoDocuments/Alpha Rheintal 2024/Sell ETF.pdf", "DemoDocuments/Supporting Documents/Use case 1/Examples/alpha-rheintal-2024.json", "Sell ETF"),
+    ("DemoDocuments/Alpha Rheintal 2024/Sell ETF2.pdf", "DemoDocuments/Supporting Documents/Use case 1/Examples/alpha-rheintal-2024.json", "Sell ETF2"),
+    ("DemoDocuments/Alpha Rheintal 2024/Sell Shares.pdf", "DemoDocuments/Supporting Documents/Use case 1/Examples/alpha-rheintal-2024.json", "Sell Shares"),
     # Bank Frick (keys include number suffix)
-    ("rule based/Bank Frick/Buy Bonds 1.pdf", "rule based/Use case 1/Examples/bank-frick.json", "Buy Bonds 1"),
-    ("rule based/Bank Frick/Buy ETF 1.pdf", "rule based/Use case 1/Examples/bank-frick.json", "Buy ETF 1"),
-    ("rule based/Bank Frick/Dividend 1.pdf", "rule based/Use case 1/Examples/bank-frick.json", "Dividend 1"),
-    ("rule based/Bank Frick/Dividend 2.pdf", "rule based/Use case 1/Examples/bank-frick.json", "Dividend 2"),
-    ("rule based/Bank Frick/Interest 1.pdf", "rule based/Use case 1/Examples/bank-frick.json", "Interest 1"),
-    ("rule based/Bank Frick/Interest 2.pdf", "rule based/Use case 1/Examples/bank-frick.json", "Interest 2"),
-    ("rule based/Bank Frick/Sell -redemption - Bonds 1.pdf", "rule based/Use case 1/Examples/bank-frick.json", "Sell -redemption - Bonds 1"),
-    ("rule based/Bank Frick/Sell Bond 1.pdf", "rule based/Use case 1/Examples/bank-frick.json", "Sell Bond 1"),
-    ("rule based/Bank Frick/Sell ETF 1.pdf", "rule based/Use case 1/Examples/bank-frick.json", "Sell ETF 1"),
-    ("rule based/Bank Frick/Sell ETF 2.pdf", "rule based/Use case 1/Examples/bank-frick.json", "Sell ETF 2"),
+    ("DemoDocuments/Bank Frick/Buy Bonds 1.pdf", "DemoDocuments/Supporting Documents/Use case 1/Examples/bank-frick.json", "Buy Bonds 1"),
+    ("DemoDocuments/Bank Frick/Buy ETF 1.pdf", "DemoDocuments/Supporting Documents/Use case 1/Examples/bank-frick.json", "Buy ETF 1"),
+    ("DemoDocuments/Bank Frick/Dividend 1.pdf", "DemoDocuments/Supporting Documents/Use case 1/Examples/bank-frick.json", "Dividend 1"),
+    ("DemoDocuments/Bank Frick/Dividend 2.pdf", "DemoDocuments/Supporting Documents/Use case 1/Examples/bank-frick.json", "Dividend 2"),
+    ("DemoDocuments/Bank Frick/Interest 1.pdf", "DemoDocuments/Supporting Documents/Use case 1/Examples/bank-frick.json", "Interest 1"),
+    ("DemoDocuments/Bank Frick/Interest 2.pdf", "DemoDocuments/Supporting Documents/Use case 1/Examples/bank-frick.json", "Interest 2"),
+    ("DemoDocuments/Bank Frick/Sell -redemption - Bonds 1.pdf", "DemoDocuments/Supporting Documents/Use case 1/Examples/bank-frick.json", "Sell -redemption - Bonds 1"),
+    ("DemoDocuments/Bank Frick/Sell Bond 1.pdf", "DemoDocuments/Supporting Documents/Use case 1/Examples/bank-frick.json", "Sell Bond 1"),
+    ("DemoDocuments/Bank Frick/Sell ETF 1.pdf", "DemoDocuments/Supporting Documents/Use case 1/Examples/bank-frick.json", "Sell ETF 1"),
+    ("DemoDocuments/Bank Frick/Sell ETF 2.pdf", "DemoDocuments/Supporting Documents/Use case 1/Examples/bank-frick.json", "Sell ETF 2"),
     # Julius Baer (keys include number suffix)
-    ("rule based/Julius Bär/Buy Bonds 1.pdf", "rule based/Use case 1/Examples/julius-baer.json", "Buy Bonds 1"),
-    ("rule based/Julius Bär/Buy Funds 1.pdf", "rule based/Use case 1/Examples/julius-baer.json", "Buy Funds 1"),
-    ("rule based/Julius Bär/Buy Funds 2.pdf", "rule based/Use case 1/Examples/julius-baer.json", "Buy Funds 2"),
-    ("rule based/Julius Bär/Dividend 1.pdf", "rule based/Use case 1/Examples/julius-baer.json", "Dividend 1"),
-    ("rule based/Julius Bär/Fee 1.pdf", "rule based/Use case 1/Examples/julius-baer.json", "Fee 1"),
-    ("rule based/Julius Bär/Interest 1.pdf", "rule based/Use case 1/Examples/julius-baer.json", "Interest 1"),
-    ("rule based/Julius Bär/Interest 2.pdf", "rule based/Use case 1/Examples/julius-baer.json", "Interest 2"),
-    ("rule based/Julius Bär/Sell Bonds 1.pdf", "rule based/Use case 1/Examples/julius-baer.json", "Sell Bonds 1"),
-    ("rule based/Julius Bär/Sell ETF 1.pdf", "rule based/Use case 1/Examples/julius-baer.json", "Sell ETF 1"),
-    ("rule based/Julius Bär/Sell Shares 1.pdf", "rule based/Use case 1/Examples/julius-baer.json", "Sell Shares 1"),
+    ("DemoDocuments/Julius Bär/Buy Bonds 1.pdf", "DemoDocuments/Supporting Documents/Use case 1/Examples/julius-baer.json", "Buy Bonds 1"),
+    ("DemoDocuments/Julius Bär/Buy Funds 1.pdf", "DemoDocuments/Supporting Documents/Use case 1/Examples/julius-baer.json", "Buy Funds 1"),
+    ("DemoDocuments/Julius Bär/Buy Funds 2.pdf", "DemoDocuments/Supporting Documents/Use case 1/Examples/julius-baer.json", "Buy Funds 2"),
+    ("DemoDocuments/Julius Bär/Dividend 1.pdf", "DemoDocuments/Supporting Documents/Use case 1/Examples/julius-baer.json", "Dividend 1"),
+    ("DemoDocuments/Julius Bär/Fee 1.pdf", "DemoDocuments/Supporting Documents/Use case 1/Examples/julius-baer.json", "Fee 1"),
+    ("DemoDocuments/Julius Bär/Interest 1.pdf", "DemoDocuments/Supporting Documents/Use case 1/Examples/julius-baer.json", "Interest 1"),
+    ("DemoDocuments/Julius Bär/Interest 2.pdf", "DemoDocuments/Supporting Documents/Use case 1/Examples/julius-baer.json", "Interest 2"),
+    ("DemoDocuments/Julius Bär/Sell Bonds 1.pdf", "DemoDocuments/Supporting Documents/Use case 1/Examples/julius-baer.json", "Sell Bonds 1"),
+    ("DemoDocuments/Julius Bär/Sell ETF 1.pdf", "DemoDocuments/Supporting Documents/Use case 1/Examples/julius-baer.json", "Sell ETF 1"),
+    ("DemoDocuments/Julius Bär/Sell Shares 1.pdf", "DemoDocuments/Supporting Documents/Use case 1/Examples/julius-baer.json", "Sell Shares 1"),
     # LGT (note: "Divdend ETF 1" typo in example JSON)
-    ("rule based/LGT/Buy ETF 1.pdf", "rule based/Use case 1/Examples/lgt.json", "Buy ETF 1"),
-    ("rule based/LGT/Buy ETF 2.pdf", "rule based/Use case 1/Examples/lgt.json", "Buy ETF 2"),
-    ("rule based/LGT/Buy ETF 3.pdf", "rule based/Use case 1/Examples/lgt.json", "Buy ETF 3"),
-    ("rule based/LGT/Dividend ETF 1.pdf", "rule based/Use case 1/Examples/lgt.json", "Divdend ETF 1"),
-    ("rule based/LGT/Dividend ETF 2.pdf", "rule based/Use case 1/Examples/lgt.json", "Dividend ETF 2"),
-    ("rule based/LGT/Dividend Shares 1.pdf", "rule based/Use case 1/Examples/lgt.json", "Dividend Shares 1"),
-    ("rule based/LGT/Sell ETF 1.pdf", "rule based/Use case 1/Examples/lgt.json", "Sell ETF 1"),
-    ("rule based/LGT/Sell ETF 2.pdf", "rule based/Use case 1/Examples/lgt.json", "Sell ETF 2"),
-    ("rule based/LGT/Sell Fund 1.pdf", "rule based/Use case 1/Examples/lgt.json", "Sell Fund 1"),
-    ("rule based/LGT/Sell Shares 1.pdf", "rule based/Use case 1/Examples/lgt.json", "Sell Shares 1"),
+    ("DemoDocuments/LGT/Buy ETF 1.pdf", "DemoDocuments/Supporting Documents/Use case 1/Examples/lgt.json", "Buy ETF 1"),
+    ("DemoDocuments/LGT/Buy ETF 2.pdf", "DemoDocuments/Supporting Documents/Use case 1/Examples/lgt.json", "Buy ETF 2"),
+    ("DemoDocuments/LGT/Buy ETF 3.pdf", "DemoDocuments/Supporting Documents/Use case 1/Examples/lgt.json", "Buy ETF 3"),
+    ("DemoDocuments/LGT/Dividend ETF 1.pdf", "DemoDocuments/Supporting Documents/Use case 1/Examples/lgt.json", "Divdend ETF 1"),
+    ("DemoDocuments/LGT/Dividend ETF 2.pdf", "DemoDocuments/Supporting Documents/Use case 1/Examples/lgt.json", "Dividend ETF 2"),
+    ("DemoDocuments/LGT/Dividend Shares 1.pdf", "DemoDocuments/Supporting Documents/Use case 1/Examples/lgt.json", "Dividend Shares 1"),
+    ("DemoDocuments/LGT/Sell ETF 1.pdf", "DemoDocuments/Supporting Documents/Use case 1/Examples/lgt.json", "Sell ETF 1"),
+    ("DemoDocuments/LGT/Sell ETF 2.pdf", "DemoDocuments/Supporting Documents/Use case 1/Examples/lgt.json", "Sell ETF 2"),
+    ("DemoDocuments/LGT/Sell Fund 1.pdf", "DemoDocuments/Supporting Documents/Use case 1/Examples/lgt.json", "Sell Fund 1"),
+    ("DemoDocuments/LGT/Sell Shares 1.pdf", "DemoDocuments/Supporting Documents/Use case 1/Examples/lgt.json", "Sell Shares 1"),
 ]
 
 # ── UC2 mappings: (pdf_path, example_json) ──
 UC2_TESTS = [
-    ("rule based/Alpha Rheintal 2024/Kontauszug - keine Transaktion - nur Statement.PDF",
-     "rule based/Use case 2/Examples/Alpha_Kontoauszug - keine Transaktion - nur Statement.json"),
-    ("rule based/Rahn und Bodmer/Kontauszug - keine Transaktion - nur Statement.PDF",
-     "rule based/Use case 2/Examples/Bodmer_Kontoauszug - keine Transaktion - nur Statement.json"),
-    ("rule based/Rahn und Bodmer/Vermögensaufstellung - keine Transaktion - nur Statement.PDF",
-     "rule based/Use case 2/Examples/Bodmer_Vermögensaufstellung - keine Transaktion - nur Statement.json"),
+    ("DemoDocuments/Alpha Rheintal 2024/Kontauszug - keine Transaktion - nur Statement.PDF",
+     "DemoDocuments/Supporting Documents/Use case 2/Examples/Alpha_Kontoauszug - keine Transaktion - nur Statement.json"),
+    ("DemoDocuments/Alpha Rheintal 2024/Vermögensaufstellung - keine Transaktion - nur Statement.PDF",
+     "DemoDocuments/Supporting Documents/Use case 2/Examples/Alpha_Vermögensaufstellung - keine Transaktion - nur Statement.json"),
+    ("DemoDocuments/Rahn und Bodmer/Kontauszug - keine Transaktion - nur Statement.PDF",
+     "DemoDocuments/Supporting Documents/Use case 2/Examples/Bodmer_Kontoauszug - keine Transaktion - nur Statement.json"),
+    ("DemoDocuments/Rahn und Bodmer/Vermögensaufstellung - keine Transaktion - nur Statement.PDF",
+     "DemoDocuments/Supporting Documents/Use case 2/Examples/Bodmer_Vermögensaufstellung - keine Transaktion - nur Statement.json"),
 ]
 
 
@@ -238,8 +241,10 @@ async def run_uc1_test(client: httpx.AsyncClient, pdf_path: str, json_path: str,
 
         start = time.time()
         resp = await client.post(
-            f"{BASE}/extract/transactions",
+            f"{BASE}/extract",
+            headers=AUTH_HEADERS,
             files={"file": (os.path.basename(pdf_path), pdf_bytes, "application/pdf")},
+            data={"document_type": "Process", "debug": "false"},
         )
         elapsed = time.time() - start
 
@@ -276,8 +281,10 @@ async def run_uc2_test(client: httpx.AsyncClient, pdf_path: str, json_path: str)
 
         start = time.time()
         resp = await client.post(
-            f"{BASE}/extract/statement",
+            f"{BASE}/extract",
+            headers=AUTH_HEADERS,
             files={"file": (os.path.basename(pdf_path), pdf_bytes, "application/pdf")},
+            data={"document_type": "Stat", "debug": "false"},
         )
         elapsed = time.time() - start
 

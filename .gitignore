@@ -28,3 +28,10 @@ Thumbs.db
 
 # Logs
 *.log
+
+# Test data & generated reports
+DemoDocuments/
+extractions_export.csv
+Full_Test_Report.pdf
+full_test_report.md
+requirements_check.txt
