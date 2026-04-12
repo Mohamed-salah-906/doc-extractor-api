@@ -1,4 +1,4 @@
-name: Build deploy OCR service
+name: Build deploy CSL service
 
 on:
   push:
@@ -14,15 +14,15 @@ on:
           - cpu
           - gpu
 
-run-name: Build and Deploy OCR service by ${{ github.actor }}
+run-name: Build and Deploy CSL service by ${{ github.actor }}
 
 concurrency:
-  group: deploy-ocr-service
+  group: deploy-csl-service
   cancel-in-progress: false
 
 env:
   REGISTRY: docker.io
-  IMAGE_NAME: dyd0nk8s/ocr-service
+  IMAGE_NAME: dyd0nk8s/csl-service
 
 jobs:
   build_push_image:
@@ -36,6 +36,7 @@ jobs:
       image_repo: ${{ steps.pick_tag.outputs.image_repo }}
       image_version: ${{ steps.pick_tag.outputs.image_version }}
       build_group: ${{ steps.profile.outputs.build_group }}
+      ocr_device: ${{ steps.profile.outputs.ocr_device }}
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -47,7 +48,13 @@ jobs:
           if [ -z "$GROUP_INPUT" ]; then
             GROUP_INPUT="cpu"
           fi
-          echo "build_group=${GROUP_INPUT}" >> "$GITHUB_OUTPUT"
+          if [ "$GROUP_INPUT" = "gpu" ]; then
+            echo "build_group=gpu" >> "$GITHUB_OUTPUT"
+            echo "ocr_device=gpu" >> "$GITHUB_OUTPUT"
+          else
+            echo "build_group=cpu" >> "$GITHUB_OUTPUT"
+            echo "ocr_device=cpu" >> "$GITHUB_OUTPUT"
+          fi
 
       - name: Setup Docker buildx
         uses: docker/setup-buildx-action@v3
@@ -65,7 +72,7 @@ jobs:
         with:
           images: ${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}
           tags: |
-            type=ref,event=branch,suffix=-ocr-service-${{ steps.profile.outputs.build_group }}-{{sha}}-{{date 'YYYYMMDD'}}
+            type=ref,event=branch,suffix=-csl-service-${{ steps.profile.outputs.build_group }}-{{sha}}-{{date 'YYYYMMDD'}}
             type=semver,pattern={{raw}}
 
       - name: Build and push image
@@ -73,6 +80,8 @@ jobs:
         with:
           context: .
           file: ./Dockerfile
+          build-args: |
+            GROUP=${{ steps.profile.outputs.build_group }}
           push: ${{ github.event_name != 'pull_request' }}
           tags: ${{ steps.meta.outputs.tags }}
           labels: ${{ steps.meta.outputs.labels }}
@@ -99,10 +108,10 @@ jobs:
           secret: ${{ secrets.APPROVAL_TOKEN }}
           approvers: andrei-bamboi,PavelZamriy
           minimum-approvals: 1
-          issue-title: "OCR service release IMAGE:${{ needs.build_push_image.outputs.image_tag }}"
+          issue-title: "CSL service release IMAGE:${{ needs.build_push_image.outputs.image_tag }}"
           exclude-workflow-initiator-as-approver: false
 
-  helm_update_hetzner:
+  helm_update_hetnzer_h6000:
     needs: [release_approval, build_push_image]
     if: github.ref == 'refs/heads/main'
     runs-on: dydon-dev-ovh
@@ -122,29 +131,29 @@ jobs:
           path: helm
           token: ${{ secrets.HELM_REPO_TOKEN }}
 
-      - name: Update image repository in values
+      - name: Update image repository in values-gex131
         uses: fjogeleit/yaml-update-action@master
         with:
-          valueFile: "charts/ocr-service/values-gex131.yaml"
+          valueFile: "charts/csl-service/values-gex131.yaml"
           propertyPath: "image.repository"
           value: ${{ needs.build_push_image.outputs.image_repo }}
           repository: dydon-dev/ai-helm-charts
           branch: main
           createPR: false
-          message: "Update OCR service image repository to ${{ needs.build_push_image.outputs.image_repo }}"
+          message: "Update CSL service image repository to ${{ needs.build_push_image.outputs.image_repo }}"
           token: ${{ secrets.HELM_REPO_TOKEN }}
           workDir: helm
 
-      - name: Update image tag in values
+      - name: Update image tag in values-gex131
         uses: fjogeleit/yaml-update-action@master
         with:
-          valueFile: "charts/ocr-service/values-gex131.yaml"
+          valueFile: "charts/csl-service/values-gex131.yaml"
           propertyPath: "image.tag"
           value: ${{ needs.build_push_image.outputs.image_version }}
           repository: dydon-dev/ai-helm-charts
           branch: main
           createPR: false
-          message: "Update OCR service image tag to ${{ needs.build_push_image.outputs.image_version }}"
+          message: "Update CSL service image tag to ${{ needs.build_push_image.outputs.image_version }}"
           token: ${{ secrets.HELM_REPO_TOKEN }}
           workDir: helm
 
@@ -154,5 +163,6 @@ jobs:
           echo "## Build Summary" >> "$GITHUB_STEP_SUMMARY"
           echo "* Image: ${{ needs.build_push_image.outputs.image_tag }}" >> "$GITHUB_STEP_SUMMARY"
           echo "* Build group: ${{ needs.build_push_image.outputs.build_group }}" >> "$GITHUB_STEP_SUMMARY"
+          echo "* OCR device: ${{ needs.build_push_image.outputs.ocr_device }}" >> "$GITHUB_STEP_SUMMARY"
           echo "* Branch: ${{ github.ref_name }}" >> "$GITHUB_STEP_SUMMARY"
           echo "* Triggered by: ${{ github.event_name }}" >> "$GITHUB_STEP_SUMMARY"
