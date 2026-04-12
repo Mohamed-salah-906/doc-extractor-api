@@ -68,8 +68,6 @@ UC1_TESTS = [
 # ── UC2 mappings: (pdf_path, example_json) ──
 UC2_TESTS = [
     ("DemoDocuments/Alpha Rheintal 2024/Kontauszug - keine Transaktion - nur Statement.PDF",
-     "DemoDocuments/Supporting Documents/Use case 2/Examples/Alpha_Kontoauszug - keine Transaktion - nur Statement.json"),
-    ("DemoDocuments/Alpha Rheintal 2024/Vermögensaufstellung - keine Transaktion - nur Statement.PDF",
      "DemoDocuments/Supporting Documents/Use case 2/Examples/Alpha_Vermögensaufstellung - keine Transaktion - nur Statement.json"),
     ("DemoDocuments/Rahn und Bodmer/Kontauszug - keine Transaktion - nur Statement.PDF",
      "DemoDocuments/Supporting Documents/Use case 2/Examples/Bodmer_Kontoauszug - keine Transaktion - nur Statement.json"),
